@@ -46,3 +46,21 @@ copy.addEventListener('click', async () => {
   }
   reset = setTimeout(() => { feedback.textContent = ''; }, 3400);
 });
+
+const revision = document.getElementById('revision');
+const version = document.getElementById('version');
+const layers = document.querySelectorAll('.scene [data-step]');
+const snapshots = ['First idea', 'Sketch added', 'Notes connected', 'Sketch approved'];
+
+function previewRevision() {
+  const step = revision.valueAsNumber;
+  for (const layer of layers) {
+    layer.style.display = Number(layer.dataset.step) <= step ? '' : 'none';
+  }
+  version.textContent = step + ' / ' + snapshots.length;
+  revision.setAttribute('aria-valuetext', 'Edit ' + step + ' of ' + snapshots.length + ', ' + snapshots[step - 1]);
+}
+
+revision.addEventListener('input', previewRevision);
+previewRevision();
+document.querySelector('.rewind').hidden = false;
